@@ -140,6 +140,7 @@
     <rollingpolicy name="SERVICECTRL_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
     <rollingpolicy name="RDKLEDMANAGER_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
     <rollingpolicy name="REMOTEDEBUGGER_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
+    <rollingpolicy name="RDKSSADAEMON_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
 
  <!--   <appender name="stderr" type="stream_env" layout="dated"/>
     <appender name="syslog" type="syslog" layout="basic"/>
@@ -224,6 +225,7 @@
     <appender name="RI_SERVICECTRLrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="ServiceCtrlLog.txt" layout="comcast_dated" rollingpolicy="SERVICECTRL_rollingpolicy"/>
     <appender name="RI_RDKLEDMANAGERrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="RDKLEDMANAGERLog.txt" layout="comcast_dated" rollingpolicy="RDKLEDMANAGER_rollingpolicy"/>
     <appender name="RI_REMOTEDEBUGGERrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="remote-debugger.log" layout="comcast_dated" rollingpolicy="REMOTEDEBUGGER_rollingpolicy"/>
+    <appender name="RI_RDKSSADAEMONrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="rdkssa.txt" layout="comcast_dated" rollingpolicy="RDKSSADAEMON_rollingpolicy"/>
     <appender name="stdout" type="stream_env" layout="comcast_dated"/>
 
     <!--
@@ -339,6 +341,7 @@
     <category name="RI.SERVICECTRL" priority="debug" appender="RI_SERVICECTRLrollingfileappender"/>
     <category name="RI.RDKLEDMANAGER" priority="debug" appender="RI_RDKLEDMANAGERrollingfileappender"/>
     <category name="RI.REMOTEDEBUGGER" priority="debug" appender="RI_REMOTEDEBUGGERrollingfileappender"/>
+    <category name="RI.RDKSSADAEMON" priority="debug" appender="RI_RDKSSADAEMONrollingfileappender"/>
     <!--
         Logging categories available to the Platform are listed below
 
@@ -553,4 +556,6 @@
      <category name="RI.Stack.LOG.RDK.RDKLEDMANAGER" priority="debug" appender="RI_RDKLEDMANAGERrollingfileappender"/>
      <category name="RI.Stack.REMOTEDEBUGGER" priority="debug" appender="RI_REMOTEDEBUGGERrollingfileappender"/>
      <category name="RI.Stack.LOG.RDK.REMOTEDEBUGGER" priority="debug" appender="RI_REMOTEDEBUGGERrollingfileappender"/>
+     <category name="RI.Stack.RDKSSADAEMON" priority="debug" appender="RI_RDKSSADAEMONrollingfileappender"/>
+     <category name="RI.Stack.LOG.RDK.RDKSSADAEMON" priority="debug" appender="RI_RDKSSADAEMONrollingfileappender"/>
 </log4c>
