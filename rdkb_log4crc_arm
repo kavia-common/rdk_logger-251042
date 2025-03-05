@@ -96,6 +96,7 @@
     <rollingpolicy name="DHCPMGR_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/> 
     <rollingpolicy name="WEBCONFIGRFC_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
     <rollingpolicy name="REMOTEDEBUGGER_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
+    <rollingpolicy name="RFCMGR_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
 <!--   <appender name="stderr" type="stream_env" layout="dated"/>
     <appender name="syslog" type="syslog" layout="basic"/>
     <appender name="socket" type="socket_env" layout="basic"/> -->
@@ -134,6 +135,7 @@
     <appender name="RI_CPUPROCANALYZERrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="CPUPROCANALYZERlog.txt" layout="comcast_dated" rollingpolicy="CPUPROCANALYZER_rollingpolicy"/>
     <appender name="RI_DHCPMGRrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="DHCPMGRLog.txt" layout="comcast_dated" rollingpolicy="DHCPMGR_rollingpolicy"/>
     <appender name="RI_REMOTEDEBUGGERrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="remote-debugger.log" layout="comcast_dated" rollingpolicy="REMOTEDEBUGGER_rollingpolicy"/>
+    <appender name="RI_RFCMGRrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="dcmrfc.log" layout="comcast_dated" rollingpolicy="RFCMGR_rollingpolicy"/>
   <appender name="stdout" type="stream_env" layout="comcast_dated"/>
 
     <!-- 
@@ -206,6 +208,7 @@
     <category name="RI.DHCPMGR" priority="debug" appender="RI_DHCPMGRrollingfileappender"/>
     <category name="RI.WEBCONFIGRFC" priority="debug" appender="RI_WEBCONFIGRFCrollingfileappender"/>
     <category name="RI.REMOTEDEBUGGER" priority="debug" appender="RI_REMOTEDEBUGGERrollingfileappender"/>
+    <category name="RI.RFCMGR" priority="debug" appender="RI_RFCMGRrollingfileappender"/>
     <!--  
         Logging categories available to the Platform are listed below
         
@@ -314,4 +317,6 @@
      <category name="RI.Stack.LOG.RDK.WEBCONFIGRFC" priority="debug" appender="RI_WEBCONFIGRFCrollingfileappender"/>
      <category name="RI.Stack.REMOTEDEBUGGER" priority="debug" appender="RI_REMOTEDEBUGGERrollingfileappender"/>
      <category name="RI.Stack.LOG.RDK.REMOTEDEBUGGER" priority="debug" appender="RI_REMOTEDEBUGGERrollingfileappender"/>
+     <category name="RI.Stack.RFCMGR" priority="debug" appender="RI_RFCMGRrollingfileappender"/>
+     <category name="RI.Stack.LOG.RDK.RFCMGR" priority="debug" appender="RI_RFCMGRrollingfileappender"/>	     
 </log4c>
