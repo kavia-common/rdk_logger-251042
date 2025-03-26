@@ -549,8 +549,7 @@ void rdk_debug_priv_log_msg( rdk_LogLevel level,
 {
     /** Get the category from module name */
     static log4c_category_t *cat_cache[RDK_MAX_MOD_COUNT] = {NULL};
-    char cat_name[64] = {'\0'};
-    log4c_category_t* cat = NULL;
+    log4c_category_t *cat = NULL;
 
     /* Handling process request here. This is not a blocking call and it shall return immediately */
     rdk_dyn_log_processPendingRequest();
@@ -560,22 +559,22 @@ void rdk_debug_priv_log_msg( rdk_LogLevel level,
         return;
     }
 
-    char *parent_cat_name = (char *)log4c_category_get_name(stackCat);
-    snprintf(cat_name, sizeof(cat_name)-1, "%s.%s", parent_cat_name == NULL ? "" : parent_cat_name, module_name); 
-
-    if((module >= 0) && (module < RDK_MAX_MOD_COUNT))
+    if ((module >= 0) && (module < RDK_MAX_MOD_COUNT) && (cat_cache[module] != NULL))
     {
-        if (cat_cache[module] == NULL) {
-            /** Only doing a read here, lock not needed */
-            cat_cache[module] = log4c_category_get(cat_name);
-        }
-    
         cat = cat_cache[module];
     }
-    /* CID :19939-- some function when explicitly call this function, it might have module < 0, then the else condition will be applicable*/
     else
     {
+        char cat_name[64];
+        char *parent_cat_name = (char *) log4c_category_get_name(stackCat);
+
+        snprintf(cat_name, sizeof(cat_name), "%s.%s", (parent_cat_name == NULL) ? "" : parent_cat_name, module_name);
         cat = log4c_category_get(cat_name);
+
+        if ((module >= 0) && (module < RDK_MAX_MOD_COUNT))
+        {
+            cat_cache[module] = cat;
+        }
     }
 
     switch (level)
