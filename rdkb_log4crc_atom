@@ -67,6 +67,10 @@
     <rollingpolicy name="WIFI_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
     <rollingpolicy name="CSCWFMRXM_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
     <rollingpolicy name="CSCWFMBRG_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
+    <rollingpolicy name="CSCWFMBRD_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
+    <rollingpolicy name="CSCWFMRAD_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
+    <rollingpolicy name="CSCWFMGRD_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
+    <rollingpolicy name="CSCWFMWDG_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
     <rollingpolicy name="CSCWFMRBP_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
     <rollingpolicy name="CSCWFMMON_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
     <rollingpolicy name="Harvester_rollingpolicy" type="sizewin" maxsize="2097152" maxnum="2"/>
@@ -88,6 +92,10 @@
     <appender name="RI_CRrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="CRlog.txt" layout="comcast_dated" rollingpolicy="CR_rollingpolicy"/>
     <appender name="RI_WIFIrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="WiFilog.txt" layout="comcast_dated" rollingpolicy="WIFI_rollingpolicy"/>
     <appender name="RI_CSCWFMRXMrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="csc_rx_motion.log" layout="comcast_dated" rollingpolicy="CSCWFMRXM_rollingpolicy"/>
+    <appender name="RI_CSCWFMBRDrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="csc_bridge.log" layout="comcast_dated" rollingpolicy="CSCWFMBRD_rollingpolicy"/>
+    <appender name="RI_CSCWFMWDGrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="csc_watchdog.log" layout="comcast_dated" rollingpolicy="CSCWFMWDG_rollingpolicy"/>
+    <appender name="RI_CSCWFMGRDrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="csc_guardian.log" layout="comcast_dated" rollingpolicy="CSCWFMGRD_rollingpolicy"/>
+    <appender name="RI_CSCWFMRADrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="csc_radio.log" layout="comcast_dated" rollingpolicy="CSCWFMRAD_rollingpolicy"/>
     <appender name="RI_CSCWFMBRGrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="csc_borg.log" layout="comcast_dated" rollingpolicy="CSCWFMBRG_rollingpolicy"/>
     <appender name="RI_CSCWFMRBProllingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="csc_rbuspub.log" layout="comcast_dated" rollingpolicy="CSCWFMRBP_rollingpolicy"/>
     <appender name="RI_CSCWFMMONrollingfileappender" type="rollingfile" logdir="/rdklogs/logs/" prefix="csc_mon.log" layout="comcast_dated" rollingpolicy="CSCWFMMON_rollingpolicy"/>
@@ -145,6 +153,10 @@
 	<category name="RI.CSCWFMRXM" priority="debug" appender="RI_CSCWFMRXMrollingfileappender"/>
 	<category name="RI.CSCWFMBRG" priority="debug" appender="RI_CSCWFMBRGrollingfileappender"/>
 	<category name="RI.CSCWFMRBP" priority="debug" appender="RI_CSCWFMRBProllingfileappender"/>
+	<category name="RI.CSCWFMBRD" priority="debug" appender="RI_CSCWFMBRDrollingfileappender"/>
+	<category name="RI.CSCWFMWDG" priority="debug" appender="RI_CSCWFMWDGrollingfileappender"/>
+	<category name="RI.CSCWFMGRD" priority="debug" appender="RI_CSCWFMGRDrollingfileappender"/>
+	<category name="RI.CSCWFMRAD" priority="debug" appender="RI_CSCWFMRADrollingfileappender"/>
 	<category name="RI.CSCWFMMON" priority="debug" appender="RI_CSCWFMMONrollingfileappender"/>
 	<category name="RI.Harvester" priority="debug" appender="RI_Harvesterrollingfileappender"/>
 	<category name="RI.TOUCHSTONE" priority="debug" appender="RI_TOUCHSTONErollingfileappender"/> 
@@ -184,6 +196,14 @@
     <category name="RI.Stack.LOG.RDK.CSCWFMRXM" priority="debug" appender="RI_CSCWFMRXMrollingfileappender"/>
     <category name="RI.Stack.CSCWFMBRG" priority="debug" appender="RI_CSCWFMBRGrollingfileappender"/>
     <category name="RI.Stack.LOG.RDK.CSCWFMBRG" priority="debug" appender="RI_CSCWFMBRGrollingfileappender"/>
+    <category name="RI.Stack.CSCWFMBRD" priority="debug" appender="RI_CSCWFMBRDrollingfileappender"/>
+    <category name="RI.Stack.LOG.RDK.CSCWFMBRD" priority="debug" appender="RI_CSCWFMBRDrollingfileappender"/>
+    <category name="RI.Stack.CSCWFMWDG" priority="debug" appender="RI_CSCWFMWDGrollingfileappender"/>
+    <category name="RI.Stack.LOG.RDK.CSCWFMWDG" priority="debug" appender="RI_CSCWFMWDGrollingfileappender"/>
+    <category name="RI.Stack.CSCWFMGRD" priority="debug" appender="RI_CSCWFMGRDrollingfileappender"/>
+    <category name="RI.Stack.LOG.RDK.CSCWFMGRD" priority="debug" appender="RI_CSCWFMGRDrollingfileappender"/>
+    <category name="RI.Stack.CSCWFMRAD" priority="debug" appender="RI_CSCWFMRADrollingfileappender"/>
+    <category name="RI.Stack.LOG.RDK.CSCWFMRAD" priority="debug" appender="RI_CSCWFMRADrollingfileappender"/>
     <category name="RI.Stack.CSCWFMRBP" priority="debug" appender="RI_CSCWFMRBProllingfileappender"/>
     <category name="RI.Stack.LOG.RDK.CSCWFMRBP" priority="debug" appender="RI_CSCWFMRBProllingfileappender"/>
     <category name="RI.Stack.CSCWFMMON" priority="debug" appender="RI_CSCWFMMONrollingfileappender"/>
